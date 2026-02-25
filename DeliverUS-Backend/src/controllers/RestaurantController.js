@@ -26,7 +26,22 @@ const create = async function (req, res) {
 }
 
 const show = async function (req, res) {
-
+  try {
+    const restaurant = await Restaurant.findByPk(
+      
+      req.params.restaurantId,
+      {
+      include: 
+      {
+        model: Product,
+        as: 'product'
+      },
+    }
+    )
+    res.json(restaurant)
+  } catch (err) {
+    res.status(500).send(err)
+  }
 }
 
 const update = async function (req, res) {
