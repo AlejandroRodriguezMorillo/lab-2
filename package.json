@@ -4,5 +4,9 @@
     "migrate:backend": "cd DeliverUS-Backend && npm run migrate",
     "test:backend": "npm run migrate:backend && cd DeliverUS-Backend && npm test",
     "start:backend": "cd DeliverUS-Backend && npm start"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "sequelize": "^6.37.7"
   }
 }
